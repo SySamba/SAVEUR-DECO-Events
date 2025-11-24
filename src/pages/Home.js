@@ -1,16 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 const Home = () => {
-  // Simplified - remove intersection observer to avoid infinite loops
-  const heroInView = true;
-  const aboutInView = true;
-  const servicesInView = true;
-  const galleryInView = true;
 
   // Hero Section Component
   const HeroSection = () => (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <motion.section 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
         <video
@@ -31,52 +32,101 @@ const Home = () => {
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className={`transition-all duration-1000 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h1 className="font-playfair text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 text-shadow">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <motion.h1 
+            className="font-playfair text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 text-shadow"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+          >
             Transformez vos événements en{' '}
-            <span className="text-primary-400">souvenirs inoubliables</span>
-          </h1>
-          <p className="text-xl sm:text-2xl mb-8 text-shadow-sm max-w-3xl mx-auto">
+            <motion.span 
+              className="text-primary-400"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.2 }}
+            >
+              souvenirs inoubliables
+            </motion.span>
+          </motion.h1>
+          
+          <motion.p 
+            className="text-xl sm:text-2xl mb-8 text-shadow-sm max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+          >
             Traiteur et décoration événementielle dans le Nord Pas de Calais. 
             L'alliance parfaite entre saveur et élégance pour tous vos événements.
-          </p>
+          </motion.p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Link to="/quote" className="btn-primary text-lg px-8 py-4">
-              <i className="fas fa-calculator mr-3"></i>
-              Demander un devis gratuit
-            </Link>
-            <Link to="/gallery" className="btn-secondary text-lg px-8 py-4">
-              <i className="fas fa-images mr-3"></i>
-              Voir nos réalisations
-            </Link>
-          </div>
-
-          {/* Stats élégantes */}
-          
-        </div>
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.0 }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/quote" className="btn-primary text-lg px-8 py-4">
+                <i className="fas fa-calculator mr-3"></i>
+                Demander un devis gratuit
+              </Link>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/gallery" className="btn-secondary text-lg px-8 py-4">
+                <i className="fas fa-images mr-3"></i>
+                Voir nos réalisations
+              </Link>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 
   // About Section Component
   const AboutSection = () => (
-    <section className="py-20 bg-white">
+    <motion.section 
+      className="py-20 bg-white"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className={`transition-all duration-1000 delay-200 ${
-            aboutInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
-          }`}>
-            <img
+          <motion.div
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            whileHover={{ scale: 1.02 }}
+          >
+            <motion.img
               src="/images/about-image.jpg"
               alt="Notre équipe SAVEUR & DECO Events"
               className="rounded-2xl shadow-2xl w-full h-96 object-cover"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
             />
-          </div>
+          </motion.div>
           
-          <div className={`transition-all duration-1000 delay-400 ${
-            aboutInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
-          }`}>
+          <motion.div
+            initial={{ opacity: 0, x: 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
             <h2 className="section-title text-left">À Propos de SAVEUR & DECO Events</h2>
             <p className="text-gray-600 text-lg mb-6 leading-relaxed">
               Basée dans le Nord Pas de Calais, SAVEUR & DECO Events est votre partenaire de confiance 
@@ -86,28 +136,57 @@ const Home = () => {
               Notre mission : allier goût, élégance et convivialité dans chaque détail de vos événements.
             </p>
             
-            <div className="grid grid-cols-2 gap-6 mb-8">
+            <motion.div 
+              className="grid grid-cols-2 gap-6 mb-8"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               {[
                 { number: '200+', label: 'Événements Réalisés' },
                 { number: '100%', label: 'Satisfaction Client' }
               ].map((stat, index) => (
-                <div key={index} className="text-center p-6 bg-secondary-100 rounded-xl">
-                  <div className="font-playfair text-3xl font-bold text-primary-500 mb-2">
+                <motion.div 
+                  key={index} 
+                  className="text-center p-6 bg-secondary-100 rounded-xl"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                >
+                  <motion.div 
+                    className="font-playfair text-3xl font-bold text-primary-500 mb-2"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 1.0 + index * 0.1 }}
+                  >
                     {stat.number}
-                  </div>
+                  </motion.div>
                   <div className="text-gray-600 font-medium">{stat.label}</div>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
             
-            <Link to="/about" className="btn-primary">
-              <i className="fas fa-arrow-right mr-2"></i>
-              En savoir plus sur nous
-            </Link>
-          </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 1.2 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/about" className="btn-primary">
+                <i className="fas fa-arrow-right mr-2"></i>
+                En savoir plus sur nous
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 
   // Services Section Component
@@ -134,55 +213,113 @@ const Home = () => {
     ];
 
     return (
-      <section className="py-20 bg-gray-50">
+      <motion.section 
+        className="py-20 bg-gray-50"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`text-center mb-16 transition-all duration-1000 ${
-            servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            <h2 className="section-title">Nos Services</h2>
-            <p className="section-subtitle">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <motion.h2 
+              className="section-title"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Nos Services
+            </motion.h2>
+            <motion.p 
+              className="section-subtitle"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               Une expérience gustative et visuelle unique, où chaque détail compte
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, index) => (
-              <div
+              <motion.div
                 key={index}
-                className={`bg-white rounded-2xl overflow-hidden shadow-lg card-hover transition-all duration-1000 delay-${index * 200} ${
-                  servicesInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
+                className="bg-white rounded-2xl overflow-hidden shadow-lg"
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.8 + index * 0.2 }}
+                whileHover={{ 
+                  y: -10, 
+                  scale: 1.02,
+                  boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
+                }}
+                whileTap={{ scale: 0.98 }}
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img
+                  <motion.img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.3 }}
                   />
-                  <div className="absolute top-4 left-4 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white">
+                  <motion.div 
+                    className="absolute top-4 left-4 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-white"
+                    initial={{ scale: 0, rotate: -180 }}
+                    whileInView={{ scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 1.0 + index * 0.2 }}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
                     <i className={service.icon}></i>
-                  </div>
+                  </motion.div>
                 </div>
-                <div className="p-6">
+                <motion.div 
+                  className="p-6"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 1.2 + index * 0.2 }}
+                >
                   <h3 className="font-playfair text-xl font-bold mb-3 text-gray-900">
                     {service.title}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
                     {service.description}
                   </p>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             ))}
           </div>
           
-          <div className="text-center mt-12">
-            <Link to="/services" className="btn-primary text-lg">
-              <i className="fas fa-arrow-right mr-2"></i>
-              Découvrir tous nos services
-            </Link>
-          </div>
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 1.8 }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/services" className="btn-primary text-lg">
+                <i className="fas fa-arrow-right mr-2"></i>
+                Découvrir tous nos services
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     );
   };
 
@@ -207,24 +344,51 @@ const Home = () => {
     ];
 
     return (
-      <section className="py-20 bg-white">
+      <motion.section 
+        className="py-20 bg-white"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`text-center mb-16 transition-all duration-1000 ${
-            galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-            <h2 className="section-title">Nos Réalisations</h2>
-            <p className="section-subtitle">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <motion.h2 
+              className="section-title"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Nos Réalisations
+            </motion.h2>
+            <motion.p 
+              className="section-subtitle"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               Découvrez quelques-uns de nos plus beaux événements
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {galleryItems.map((item, index) => (
-              <div
+              <motion.div
                 key={index}
-                className={`group relative overflow-hidden rounded-2xl shadow-lg card-hover transition-all duration-1000 delay-${index * 200} ${
-                  galleryInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
+                className="group relative overflow-hidden rounded-2xl shadow-lg"
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.8 + index * 0.2 }}
+                whileHover={{ y: -10, scale: 1.02 }}
               >
                 <img
                   src={item.image}
@@ -237,18 +401,29 @@ const Home = () => {
                     <p className="text-sm opacity-90">{item.description}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
           
-          <div className="text-center mt-12">
-            <Link to="/gallery" className="btn-primary text-lg">
-              <i className="fas fa-images mr-2"></i>
-              Voir toutes nos réalisations
-            </Link>
-          </div>
+          <motion.div 
+            className="text-center mt-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 1.4 }}
+          >
+            <motion.div
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/gallery" className="btn-primary text-lg">
+                <i className="fas fa-images mr-2"></i>
+                Voir toutes nos réalisations
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
     );
   };
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 
 const Contact = () => {
   // Simplified - remove intersection observer to avoid infinite loops
@@ -44,25 +45,48 @@ const Contact = () => {
   };
 
   const PageHeader = () => (
-    <section className="bg-gradient-to-br from-primary-500 to-primary-600 text-white py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className={`transition-all duration-1000 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h1 className="font-playfair text-4xl md:text-6xl font-bold mb-6 text-shadow">
+    <motion.section 
+      className="relative py-32 text-white overflow-hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
+      {/* Image de fond */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
+        }}
+      />
+      
+      {/* Overlay sombre */}
+      <div className="absolute inset-0 bg-black/60" />
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <motion.h1 
+            className="font-playfair text-4xl md:text-6xl font-bold mb-6 text-shadow-lg"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+          >
             Contactez-nous
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 text-primary-100 max-w-3xl mx-auto">
+          </motion.h1>
+          <motion.p 
+            className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+          >
             Nous sommes là pour répondre à toutes vos questions
-          </p>
-          <nav className="flex justify-center">
-            <ol className="flex items-center space-x-2 text-primary-200">
-              <li><a href="/" className="hover:text-white transition-colors">Accueil</a></li>
-              <li><span className="mx-2">/</span></li>
-              <li className="text-white">Contact</li>
-            </ol>
-          </nav>
-        </div>
+          </motion.p>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 
   const ContactInfo = () => {
@@ -91,51 +115,144 @@ const Contact = () => {
     ];
 
     return (
-      <section className="py-20 bg-white">
+      <motion.section 
+        className="py-20 bg-white"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-8">
             {contactItems.map((item, index) => (
-              <div key={index} className="text-center p-8 bg-gray-50 rounded-2xl card-hover">
-                <div className="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6">
+              <motion.div 
+                key={index} 
+                className="text-center p-8 bg-gray-50 rounded-2xl"
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 + index * 0.2 }}
+                whileHover={{ 
+                  y: -10, 
+                  scale: 1.02,
+                  boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
+                }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <motion.div 
+                  className="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-6"
+                  initial={{ scale: 0, rotate: -180 }}
+                  whileInView={{ scale: 1, rotate: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.4 + index * 0.2 }}
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                >
                   <i className={item.icon}></i>
-                </div>
-                <h3 className="font-playfair text-xl font-bold mb-3 text-gray-900">
+                </motion.div>
+                <motion.h3 
+                  className="font-playfair text-xl font-bold mb-3 text-gray-900"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.6 + index * 0.2 }}
+                >
                   {item.title}
-                </h3>
-                <p className="text-gray-600 mb-2">Appelez-nous directement</p>
-                {item.link ? (
-                  <a
-                    href={item.link}
-                    className="text-primary-500 font-semibold hover:text-primary-600 transition-colors"
-                  >
-                    {item.content}
-                  </a>
-                ) : (
-                  <div className="text-primary-500 font-semibold">{item.content}</div>
-                )}
-                <p className="text-sm text-gray-500 mt-2">{item.subtitle}</p>
-              </div>
+                </motion.h3>
+                <motion.p 
+                  className="text-gray-600 mb-2"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.8 + index * 0.2 }}
+                >
+                  Appelez-nous directement
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 1.0 + index * 0.2 }}
+                >
+                  {item.link ? (
+                    <a
+                      href={item.link}
+                      className="text-primary-500 font-semibold hover:text-primary-600 transition-colors"
+                    >
+                      {item.content}
+                    </a>
+                  ) : (
+                    <div className="text-primary-500 font-semibold">{item.content}</div>
+                  )}
+                </motion.div>
+                <motion.p 
+                  className="text-sm text-gray-500 mt-2"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 1.2 + index * 0.2 }}
+                >
+                  {item.subtitle}
+                </motion.p>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
     );
   };
 
   const ContactForm = () => (
-    <section className="py-20 bg-gray-50">
+    <motion.section 
+      className="py-20 bg-gray-50"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`transition-all duration-1000 ${
-          formInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          <div className="text-center mb-12">
-            <h2 className="section-title">Envoyez-nous un message</h2>
-            <p className="section-subtitle">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            <motion.h2 
+              className="section-title"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              Envoyez-nous un message
+            </motion.h2>
+            <motion.p 
+              className="section-subtitle"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
               Nous vous répondrons dans les plus brefs délais
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
-          <div className="bg-white rounded-2xl shadow-xl p-8">
+          <motion.div 
+            className="bg-white rounded-2xl shadow-xl p-8"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 1.0 }}
+            whileHover={{ 
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)"
+            }}
+          >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
@@ -254,10 +371,16 @@ const Contact = () => {
                 </label>
               </div>
               
-              <button
+              <motion.button
                 type="submit"
                 disabled={isSubmitting}
                 className="w-full btn-primary py-4 text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 1.4 }}
               >
                 {isSubmitting ? (
                   <>
@@ -270,12 +393,12 @@ const Contact = () => {
                     Envoyer le message
                   </>
                 )}
-              </button>
+              </motion.button>
             </form>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 
   const FAQ = () => {
@@ -299,30 +422,85 @@ const Contact = () => {
     ];
 
     return (
-      <section className="py-20 bg-white">
+      <motion.section 
+        className="py-20 bg-white"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="section-title">Questions Fréquentes</h2>
-            <p className="section-subtitle">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <motion.h2 
+              className="section-title"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              Questions Fréquentes
+            </motion.h2>
+            <motion.p 
+              className="section-subtitle"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               Trouvez rapidement les réponses à vos questions
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
           <div className="space-y-6">
             {faqs.map((faq, index) => (
-              <div key={index} className="bg-gray-50 rounded-2xl p-6">
-                <h3 className="font-playfair text-lg font-bold text-gray-900 mb-3 flex items-center">
-                  <i className="fas fa-question-circle text-primary-500 mr-3"></i>
+              <motion.div 
+                key={index} 
+                className="bg-gray-50 rounded-2xl p-6"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+                whileHover={{ 
+                  scale: 1.02,
+                  boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)"
+                }}
+              >
+                <motion.h3 
+                  className="font-playfair text-lg font-bold text-gray-900 mb-3 flex items-center"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 1.0 + index * 0.1 }}
+                >
+                  <motion.i 
+                    className="fas fa-question-circle text-primary-500 mr-3"
+                    initial={{ scale: 0, rotate: -180 }}
+                    whileInView={{ scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 1.2 + index * 0.1 }}
+                  ></motion.i>
                   {faq.question}
-                </h3>
-                <p className="text-gray-600 leading-relaxed pl-8">
+                </motion.h3>
+                <motion.p 
+                  className="text-gray-600 leading-relaxed pl-8"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 1.4 + index * 0.1 }}
+                >
                   {faq.answer}
-                </p>
-              </div>
+                </motion.p>
+              </motion.div>
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
     );
   };
 

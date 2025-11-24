@@ -112,3 +112,8 @@
   opacity: 1;
   transform: translateX(0);
 }
+
+/* Amélioration des ombres de texte pour les en-têtes avec images de fond */
+.text-shadow-lg {
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5);
+}

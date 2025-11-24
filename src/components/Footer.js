@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Intersection observer pour les animations
+  const [footerRef, footerInView] = useInView({ threshold: 0.1, triggerOnce: true });
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
@@ -41,13 +46,35 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <motion.footer 
+      ref={footerRef}
+      className="bg-gray-900 text-white"
+      initial={{ opacity: 0 }}
+      animate={footerInView ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.8 }}
+    >
       {/* Newsletter Section */}
-      <div className="bg-primary-500 py-12">
+      <motion.div 
+        className="bg-primary-500 py-12"
+        initial={{ opacity: 0, y: 50 }}
+        animate={footerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="animate-bounce mb-6">
+          <motion.div 
+            className="mb-6"
+            animate={{ 
+              y: [0, -10, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{ 
+              duration: 2,
+              repeat: Infinity,
+              repeatType: "reverse"
+            }}
+          >
             <i className="fas fa-envelope-open text-4xl text-white"></i>
-          </div>
+          </motion.div>
           <h3 className="font-playfair text-3xl font-bold text-white mb-4">
             Restez informé de nos actualités !
           </h3>
@@ -96,20 +123,38 @@ const Footer = () => {
             </div>
           </form>
           
-          <p className="text-primary-200 text-sm mt-4">
+          <motion.p 
+            className="text-primary-200 text-sm mt-4"
+            initial={{ opacity: 0, y: 10 }}
+            animate={footerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
             <i className="fas fa-lock mr-1"></i>
             Vos données sont protégées. Pas de spam, désinscription en un clic.
-          </p>
+          </motion.p>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <motion.div 
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+        initial={{ opacity: 0, y: 30 }}
+        animate={footerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+        transition={{ duration: 0.8, delay: 0.4 }}
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* À propos */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={footerInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             <div className="flex items-center space-x-3 mb-4">
-              <img src="/logo.png" alt="SAVEUR & DECO Events" className="h-10 w-auto" />
-              <h3 className="font-playfair text-xl font-bold">SAVEUR & DECO</h3>
+              <img 
+                src="/logo.png" 
+                alt="SAVEUR & DECO Events" 
+                className="h-10 w-auto filter brightness-0 invert" 
+              />
+              <h3 className="font-playfair text-xl font-bold text-white">SAVEUR & DECO</h3>
             </div>
             <p className="text-gray-300 mb-4 leading-relaxed">
               Votre partenaire de confiance pour tous vos événements dans le Nord Pas de Calais. 
@@ -141,10 +186,14 @@ const Footer = () => {
                 <i className="fab fa-tiktok"></i>
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Services */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={footerInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
             <h3 className="font-playfair text-xl font-bold text-primary-500 mb-4">Nos Services</h3>
             <ul className="space-y-2">
               {services.map((service, index) => (
@@ -158,10 +207,14 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Liens Utiles */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={footerInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
             <h3 className="font-playfair text-xl font-bold text-primary-500 mb-4">Liens Utiles</h3>
             <ul className="space-y-2">
               {quickLinks.map((link, index) => (
@@ -175,10 +228,14 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={footerInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+          >
             <h3 className="font-playfair text-xl font-bold text-primary-500 mb-4">Contact</h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
@@ -215,11 +272,16 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Footer Bottom */}
-        <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <motion.div 
+          className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={footerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6, delay: 1.0 }}
+        >
           <p className="text-gray-400 text-sm">
             &copy; {currentYear} SAVEUR & DECO Events. Tous droits réservés.
           </p>
@@ -234,9 +296,9 @@ const Footer = () => {
               CGV
             </a>
           </div>
-        </div>
-      </div>
-    </footer>
+        </motion.div>
+      </motion.div>
+    </motion.footer>
   );
 };
 

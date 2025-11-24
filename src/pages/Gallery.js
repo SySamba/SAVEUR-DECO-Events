@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 const Gallery = () => {
   // Simplified - remove intersection observer to avoid infinite loops
   const heroInView = true;
   const [filter, setFilter] = useState('all');
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   // Toutes les vraies photos et vidéos des événements
   const galleryItems = [
@@ -57,23 +59,67 @@ const Gallery = () => {
 
   const filteredItems = filter === 'all' ? galleryItems : galleryItems.filter(item => item.category === filter);
 
+  // Navigation dans la galerie
+  const navigateGallery = useCallback((direction) => {
+    const maxIndex = filteredItems.length - 1;
+    let newIndex;
+    
+    if (direction === 'next') {
+      newIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
+    } else {
+      newIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
+    }
+    
+    setCurrentIndex(newIndex);
+    setSelectedItem(filteredItems[newIndex]);
+  }, [currentIndex, filteredItems]);
+
+  // Gestion des événements clavier pour la navigation
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!selectedItem) return;
+      
+      if (e.key === 'Escape') {
+        setSelectedItem(null);
+      } else if (e.key === 'ArrowLeft') {
+        navigateGallery('prev');
+      } else if (e.key === 'ArrowRight') {
+        navigateGallery('next');
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [selectedItem, navigateGallery]);
+
+  // Ouvrir la galerie modale
+  const openGallery = (item) => {
+    const index = filteredItems.findIndex(i => i.id === item.id);
+    setCurrentIndex(index);
+    setSelectedItem(item);
+  };
+
   const PageHeader = () => (
-    <section className="bg-gradient-to-br from-primary-500 to-primary-600 text-white py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section className="relative py-32 text-white overflow-hidden">
+      {/* Image de fond */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80')`
+        }}
+      />
+      
+      {/* Overlay sombre */}
+      <div className="absolute inset-0 bg-black/60" />
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <div className={`transition-all duration-1000 ${heroInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h1 className="font-playfair text-4xl md:text-6xl font-bold mb-6 text-shadow">
+          <h1 className="font-playfair text-4xl md:text-6xl font-bold mb-6 text-shadow-lg">
             Nos Réalisations
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-primary-100 max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
             Découvrez nos plus beaux événements et laissez-vous inspirer
           </p>
-          <nav className="flex justify-center">
-            <ol className="flex items-center space-x-2 text-primary-200">
-              <li><a href="/" className="hover:text-white transition-colors">Accueil</a></li>
-              <li><span className="mx-2">/</span></li>
-              <li className="text-white">Réalisations</li>
-            </ol>
-          </nav>
         </div>
       </div>
     </section>
@@ -108,14 +154,15 @@ const Gallery = () => {
             {filteredItems.map((item, index) => (
               <div
                 key={item.id}
-                className="group relative overflow-hidden rounded-2xl shadow-lg card-hover"
+                className="group relative overflow-hidden rounded-2xl shadow-lg card-hover cursor-pointer"
+                onClick={() => openGallery(item)}
               >
                 {item.type === 'video' ? (
                   <div className="relative">
                     <video
                       className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
-                      controls
                       preload="metadata"
+                      muted
                     >
                       <source src={item.src} type="video/mp4" />
                       Votre navigateur ne supporte pas la vidéo.
@@ -123,6 +170,11 @@ const Gallery = () => {
                     <div className="absolute top-4 right-4 bg-black/70 text-white px-2 py-1 rounded-full text-xs">
                       <i className="fas fa-play mr-1"></i>
                       Vidéo
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                        <i className="fas fa-play text-white text-xl ml-1"></i>
+                      </div>
                     </div>
                   </div>
                 ) : (
@@ -137,12 +189,126 @@ const Gallery = () => {
                     <h3 className="font-playfair text-lg font-bold mb-1">{item.title}</h3>
                     <p className="text-sm opacity-90">{item.description}</p>
                   </div>
+                  <div className="absolute top-4 left-4">
+                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
+                      <i className="fas fa-expand text-white"></i>
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Modal Gallery */}
+      {selectedItem && (
+        <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+          {/* Bouton fermer */}
+          <button
+            onClick={() => setSelectedItem(null)}
+            className="absolute top-4 right-4 z-60 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors duration-300"
+          >
+            <i className="fas fa-times text-xl"></i>
+          </button>
+
+          {/* Navigation précédente */}
+          <button
+            onClick={() => navigateGallery('prev')}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 z-60 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors duration-300"
+          >
+            <i className="fas fa-chevron-left text-xl"></i>
+          </button>
+
+          {/* Navigation suivante */}
+          <button
+            onClick={() => navigateGallery('next')}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 z-60 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-white transition-colors duration-300"
+          >
+            <i className="fas fa-chevron-right text-xl"></i>
+          </button>
+
+          {/* Contenu principal */}
+          <div className="max-w-6xl max-h-full w-full flex flex-col items-center">
+            {selectedItem.type === 'video' ? (
+              <video
+                className="max-w-full max-h-[70vh] object-contain rounded-lg"
+                controls
+                autoPlay
+                preload="metadata"
+              >
+                <source src={selectedItem.src} type="video/mp4" />
+                Votre navigateur ne supporte pas la vidéo.
+              </video>
+            ) : (
+              <img
+                src={selectedItem.src}
+                alt={selectedItem.title}
+                className="max-w-full max-h-[70vh] object-contain rounded-lg"
+              />
+            )}
+            
+            {/* Informations */}
+            <div className="mt-6 text-center text-white max-w-2xl">
+              <h3 className="font-playfair text-2xl font-bold mb-2">{selectedItem.title}</h3>
+              <p className="text-gray-300 text-lg">{selectedItem.description}</p>
+              <div className="mt-4 flex items-center justify-center space-x-4 text-sm text-gray-400">
+                <span>{currentIndex + 1} / {filteredItems.length}</span>
+                <span>•</span>
+                <span className="capitalize">{selectedItem.category}</span>
+                <span>•</span>
+                <span className="flex items-center">
+                  <i className={`${selectedItem.type === 'video' ? 'fas fa-play' : 'fas fa-image'} mr-1`}></i>
+                  {selectedItem.type === 'video' ? 'Vidéo' : 'Image'}
+                </span>
+              </div>
+            </div>
+
+            {/* Miniatures de navigation */}
+            <div className="mt-6 flex space-x-2 overflow-x-auto max-w-full pb-2">
+              {filteredItems.slice(Math.max(0, currentIndex - 2), currentIndex + 3).map((item, index) => {
+                const actualIndex = Math.max(0, currentIndex - 2) + index;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setCurrentIndex(actualIndex);
+                      setSelectedItem(item);
+                    }}
+                    className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-300 ${
+                      actualIndex === currentIndex 
+                        ? 'border-primary-500 opacity-100' 
+                        : 'border-white/30 opacity-60 hover:opacity-80'
+                    }`}
+                  >
+                    {item.type === 'video' ? (
+                      <div className="relative w-full h-full">
+                        <video className="w-full h-full object-cover" preload="metadata" muted>
+                          <source src={item.src} type="video/mp4" />
+                        </video>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <i className="fas fa-play text-white text-xs"></i>
+                        </div>
+                      </div>
+                    ) : (
+                      <img
+                        src={item.src}
+                        alt={item.title}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Instructions */}
+          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white/60 text-sm text-center">
+            <p>Utilisez les flèches ← → pour naviguer • Échap pour fermer</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
